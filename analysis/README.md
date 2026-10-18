@@ -70,6 +70,18 @@ How to measure $\mu$ and $\theta_{\text{top}}$, which set the band's upper edge.
 - structural consequence: a system far from its ceiling **cannot locate it**, so the
   early-warning signal is the trend in utilisation, not $\mu$
 
+### [`c_definition.md`](c_definition.md)
+Resolves the blocking issue: what "fixing $C$" requires.
+
+- **corrects earlier wording**: units never mattered — an elasticity is blind to
+  rescaling. The real freedom is a power reparametrization $C \to C^k$, dividing $R$
+  by $k$
+- the band $\gamma \le R \le \mu/\theta_{\text{top}}$ is **invariant** under it; only
+  comparisons with the absolute number 1 are threatened
+- the pin: $C$ and $I$ **extensive** in a common unit (bits), checked by a doubling test
+- under the pin, $R = 1$ is exactly the elasticity of **independent replication** —
+  so $R \ge 1$ demands a system never pay the coupling cost every integrated system pays
+
 ### [`prior_art.md`](prior_art.md)
 $R$ is an **elasticity**, already formalised in at least six literatures:
 economics (returns to scale), collapse studies (Tainter), cybernetics (Ashby, Van
@@ -92,6 +104,7 @@ measurements create for $R \ge 1$.
 | [`scripts/cadence_blindness.py`](scripts/cadence_blindness.py) | `viability_band.md` §4b |
 | [`scripts/gamma_estimator.py`](scripts/gamma_estimator.py) | `gamma_protocol.md` §2–5 |
 | [`scripts/mu_estimator.py`](scripts/mu_estimator.py) | `mu_protocol.md` §2, 4, 5, 6 |
+| [`scripts/c_gauge.py`](scripts/c_gauge.py) | `c_definition.md` §1, 2, 4, 5 |
 
 ```sh
 for s in analysis/scripts/*.py; do echo "== $s"; python3 "$s"; done
@@ -113,6 +126,10 @@ the mediator can be stressed at all, and its naive estimator fails *silently* �
 tight confidence interval around the wrong quantity. A system far from its
 dissolution ceiling cannot measure where it is.
 
-Blocking issue for the original criterion: **the definition and units of $C$**.
-Until those are fixed, $\hat R$ can be moved across the threshold by choosing
-units, so the criterion cannot falsify anything.
+The former blocking issue, **the definition of $C$**, is resolved in principle by
+[`c_definition.md`](c_definition.md). It was never the units: the freedom is a power
+reparametrization $C \to C^k$, which leaves the band invariant and threatens only
+comparisons with the absolute number 1. Requiring $C$ and $I$ to be extensive in bits
+pins it. The remaining step is practical — the simulation code is not in the
+repository, so the doubling test cannot yet be run on the measures that produced the
+published $\hat R$.

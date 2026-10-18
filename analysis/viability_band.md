@@ -332,9 +332,17 @@ null result.
 
 ## 8. Honest limitations
 
+0. **Which claims depend on how $C$ is measured.** The band
+   $\gamma \le R \le \mu/\theta_{\text{top}}$ is invariant under any power
+   reparametrization of $C$ and needs no pin. The universal cap at 1 (§3a), the
+   unbounded-growth threshold (§1) and cross-domain exponent comparisons (§0) do
+   depend on it, and hold only when $C$ and $I$ are extensive in a common unit. See
+   [`c_definition.md`](c_definition.md), where that pin also gives the cap a
+   concrete meaning: $R = 1$ is the elasticity of independent replication.
 1. **$\gamma$, $\mu$ and $\theta_{\text{top}}$ are all unmeasured.** Nothing in
-   this repository estimates any of them, and the whole framework now rests on
-   them. This is the same class of problem as the original $C$-definition gap.
+   this repository estimates any of them on real data. Protocols now exist
+   ([`gamma_protocol.md`](gamma_protocol.md), [`mu_protocol.md`](mu_protocol.md)),
+   validated against simulated ground truth only.
 2. **The universal ceiling needs autocatalysis** (§3a). State it as a domain
    condition.
 3. **$\theta_{\text{top}}$ assumes integration cost is a clean power of variety.**

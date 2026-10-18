@@ -73,10 +73,16 @@ constrained case (see §2b).
 | Ablation: unbalanced release | 0.4712 | 0.7331 |
 | Ablation: least role = 0 | 0.4960 | 0.7535 |
 
-The same scenario moves by 60% on a change of complexity measure. **"$R \ge 1$"
-is therefore a threshold on an arbitrary unit convention.** Until $C$'s definition
-is pinned down, the criterion cannot falsify anything — it can be moved across
-the threshold by choosing units. This is the single most important fix.
+The same scenario moves by 60% on a change of complexity measure. Until $C$'s
+definition is pinned down, the criterion cannot falsify anything. This is the
+single most important fix.
+
+> **Correction (see [`c_definition.md`](c_definition.md)).** An earlier version of
+> this section blamed the *units* of $C$. Units cannot move an elasticity; what moves
+> it is a power reparametrization $C \to C^k$, which divides $R$ by $k$. The fix is to
+> require $C$ and $I$ to be extensive in a common unit, which pins $k = 1$. Note also
+> that the two runs here differ in $I$ as well as $C$, so the gap may not be purely a
+> reparametrization.
 
 The scenario *ordering* (constrained > role-zero > unbalanced) is the one the
 theory predicts, which is genuinely encouraging. But with three scenarios, no
@@ -254,8 +260,10 @@ weight, the plotted region extends past the model's own domain of validity.
 
 ## 5. What should change
 
-**Blocking.** Pin down the definition and units of $C$. Until then $\hat R$ is
-not measure-invariant and the threshold cannot falsify anything (§1c).
+**Blocking.** Pin down the definition of $C$. Until then $\hat R$ is not
+measure-invariant and the threshold cannot falsify anything (§1c). Resolved in
+principle by [`c_definition.md`](c_definition.md): make $C$ and $I$ extensive in bits
+and run the doubling test on the simulation code.
 
 **High priority.**
 1. Report $\hat R$ as a *local* derivative with its trend, not a global chord (§1a).
